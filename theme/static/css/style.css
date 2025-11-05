@@ -1,0 +1,10 @@
+.sidebar-link {
+  display: block;
+  color: #4b5563; /* Tailwind's gray-700 */
+  padding: 0.5rem 0;
+  text-decoration: none;
+}
+
+.sidebar-link:hover {
+  color: #2563eb; /* Tailwind's blue-600 */
+}

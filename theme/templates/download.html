@@ -1,0 +1,41 @@
+<form method="get" action="{% url 'download_transactions_pdf' %}" onsubmit="combineYearMonth(event)">
+  <label for="month">Month:</label>
+  <select name="month" id="month" required>
+    {% for m in 1|to_range:13 %}
+      <option value="{{ m|add:'0' if m < 10 else m }}">{{ m }}</option>
+    {% endfor %}
+  </select>
+
+  <label for="year">Year:</label>
+  <select name="year" id="year" required>
+    {% for y in 2023|to_range:timezone.now.year|add:1 %}
+      <option value="{{ y }}">{{ y }}</option>
+    {% endfor %}
+  </select>
+
+  <input type="hidden" name="combined_month" id="combined_month">
+
+  <button type="submit" class="btn btn-primary">Download</button>
+</form>
+
+<script>
+function combineYearMonth(event) {
+  event.preventDefault();
+  const year = document.getElementById('year').value;
+  let month = document.getElementById('month').value;
+
+  // Pad single-digit months
+  if (month.length === 1) {
+    month = '0' + month;
+  }
+
+  const combined = `${year}-${month}`;
+  document.getElementById('combined_month').value = combined;
+
+  // Remove name attributes so only combined_month is sent
+  document.getElementById('month').removeAttribute('name');
+  document.getElementById('year').removeAttribute('name');
+
+  event.target.submit();
+}
+</script>
