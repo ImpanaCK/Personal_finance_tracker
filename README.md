@@ -31,13 +31,15 @@ Make sure you have Python 3.10+ installed on your system.
 
 # 2. Navigate to the Project Root
 Open your terminal and navigate to the project directory:
-bash
+```bash
 cd Personal_finance_tracker
+```
 
 # 3. Set Up Virtual Environment (Recommended)
 Create a Python virtual environment to manage dependencies locally:
-bash
+```bash
 python -m venv venv
+```
 
 # Activate the virtual environment:
 Windows (PowerShell):
@@ -49,17 +51,20 @@ cmd
 
 # 4. Install Dependencies
 Install all required libraries using the provided requirements.txt:
-bash
+```bash
 pip install -r requirements.txt
+```
 
 # 5. Apply Migrations
 Set up your SQLite database tables:
-bash
+```bash
 python manage.py migrate
+```
 
 # 6. Run the Development Server
 Start the Django local development server:
-bash
+```bash
 python manage.py runserver
+```
 
 Once running, open your web browser and visit: http://127.0.0.1:8000/
