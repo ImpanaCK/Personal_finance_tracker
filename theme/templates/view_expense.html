@@ -1,29 +1,52 @@
 {% extends "base.html" %}
 {% block title %}Your Expenses{% endblock %}
 {% block content %}
-<h2>Expense List</h2>
- {% if expenses %}
-        <table class="table table-striped mt-3">
-            <thead>
-                <tr>
-                    <th>Amount</th>
-                    <th>Category</th>
-                    <th>Date</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for expense in expenses %}
-                    <tr>
-                        <td>₹{{ expense.amount }}</td>
-                        <td>{{ expense.category }}</td>
-                        <td>{{ expense.date }}</td>
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    {% else %}
-        <p>You have no expense records yet.</p>
-    {% endif %}
-    <h5>Total Expense Till Now: ₹{{ total_expense }}</h5>
+<div class="glass-card mb-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+        <div class="d-flex align-items-center">
+            <span class="fs-3 me-2">📉</span>
+            <h2 class="fw-bold mb-0">Expense History</h2>
+        </div>
+        <a href="{% url 'add_expense' %}" class="btn btn-gradient btn-gradient-danger mt-2 mt-sm-0">➕ Add New Expense</a>
+    </div>
 
+    {% if expenses %}
+        <div class="table-responsive-container mb-4">
+            <table class="table custom-table">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th class="text-end">Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for expense in expenses %}
+                        <tr>
+                            <td class="fw-semibold text-dark">{{ expense.category }}</td>
+                            <td class="text-muted-custom">{{ expense.date|date:"d-m-Y" }}</td>
+                            <td class="text-end fw-bold text-gradient-danger">₹{{ expense.amount }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="d-flex justify-content-between align-items-center flex-wrap pt-3 border-top border-secondary border-opacity-10">
+            <span class="text-muted-custom">Showing recent monthly records</span>
+            <h4 class="fw-bold mb-0">Total Expense: <span class="text-gradient-danger">₹{{ total_expense }}</span></h4>
+        </div>
+    {% else %}
+        <div class="text-center py-5">
+            <span class="fs-1 d-block mb-3">📭</span>
+            <h5 class="fw-semibold text-muted-custom">No expense records found for this month</h5>
+            <p class="text-muted-custom small mb-4">Add transactions to start tracking your spending.</p>
+            <a href="{% url 'add_expense' %}" class="btn btn-gradient btn-gradient-danger">Add First Expense</a>
+        </div>
+    {% endif %}
+</div>
+
+<div class="mb-4">
+    <a href="{% url 'home' %}" class="btn btn-glass-secondary">🔙 Back to Dashboard</a>
+</div>
 {% endblock %}

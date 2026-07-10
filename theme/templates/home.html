@@ -1,71 +1,88 @@
 {% extends "base.html" %}
-{% block title %}Home{% endblock %}
+{% block title %}Dashboard{% endblock %}
 
 {% block content %}
-    <!-- Auth Buttons / Navigation Links -->
-    {% if user.is_authenticated %}
-        <div class="mb-3 d-flex justify-content-between align-items-center flex-wrap">
-            <div class="mb-2">
-                <a href="{% url 'add_income' %}" class="btn btn-outline-success me-2 mb-2">Add Income</a>
-                <a href="{% url 'add_expense' %}" class="btn btn-outline-danger me-2 mb-2">Add Expense</a>
-                <a href="{% url 'view_income' %}" class="btn btn-outline-info me-2 mb-2">View Incomes</a>
-                <a href="{% url 'view_expense' %}" class="btn btn-outline-warning mb-2">View Expenses</a>
-            </div>
-            <div class="mb-2 text-end">
-                <span class="me-2">Hello, {{ user.username }} 👋</span>
-                <a href="{% url 'logout' %}" class="btn btn-outline-secondary btn-sm">Logout</a>
-            </div>
+    <!-- Dashboard Header -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-4 mt-2">
+        <div>
+            <h1 class="fw-bold mb-1">Financial Dashboard</h1>
+            <p class="text-muted-custom mb-0">Overview of your incomes, expenses, and overall savings.</p>
         </div>
-    {% else %}
-        <div class="mb-3">
-            <a href="{% url 'login' %}" class="btn btn-success me-2">Login</a>
-            <a href="{% url 'signup' %}" class="btn btn-primary">Sign Up</a>
+        <div class="mt-3 mt-md-0">
+            <span class="text-muted-custom fs-6">Hello, <strong class="text-dark">{{ user.username }} 👋</strong></span>
         </div>
-    {% endif %}
+    </div>
 
-    <!-- Welcome Heading -->
-    <h1 class="text-primary mb-4">Welcome to the Personal Finance Tracker 💰</h1>
-
-    <!-- Download Transactions PDF Form -->
-    <form method="get" action="{% url 'download_transactions_pdf' %}" class="mb-4">
-        <div class="row g-2 align-items-end">
-            <div class="col-auto">
-                <label for="month">Select Month:</label>
-                <input type="month" id="month" name="month" class="form-control" value="{{ current_month }}">
-            </div>
-            <div class="col-auto">
-                <button type="submit" class="btn btn-outline-primary">Download Transactions</button>
-            </div>
+    <!-- Quick Actions Section -->
+    <div class="glass-card mb-4">
+        <h5 class="fw-bold mb-3 text-gradient-primary">⚡ Quick Actions</h5>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'add_income' %}" class="btn btn-gradient btn-gradient-success">➕ Add Income</a>
+            <a href="{% url 'add_expense' %}" class="btn btn-gradient btn-gradient-danger">➖ Add Expense</a>
+            <a href="{% url 'view_income' %}" class="btn btn-glass-secondary">📊 View Incomes</a>
+            <a href="{% url 'view_expense' %}" class="btn btn-glass-secondary">📉 View Expenses</a>
         </div>
-    </form>
+    </div>
 
     <!-- Dashboard Summary Cards -->
-    <div class="row">
+    <div class="row g-4 mb-4">
+        <!-- Total Income Card -->
         <div class="col-md-4">
-            <div class="card border-success mb-3">
-                <div class="card-body text-success">
-                    <h5 class="card-title">Total Income</h5>
-                    <p class="card-text fs-4">₹{{ total_income }}</p>
+            <div class="glass-card highlight-border-success h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="text-muted-custom fw-semibold text-uppercase tracking-wider">Total Income</span>
+                        <span class="fs-4">📈</span>
+                    </div>
+                    <h3 class="fw-bold text-gradient-success mb-0">₹{{ total_income }}</h3>
                 </div>
             </div>
         </div>
 
+        <!-- Total Expense Card -->
         <div class="col-md-4">
-            <div class="card border-danger mb-3">
-                <div class="card-body text-danger">
-                    <h5 class="card-title">Total Expense</h5>
-                    <p class="card-text fs-4">₹{{ total_expense }}</p>
+            <div class="glass-card highlight-border-danger h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="text-muted-custom fw-semibold text-uppercase tracking-wider">Total Expense</span>
+                        <span class="fs-4">📉</span>
+                    </div>
+                    <h3 class="fw-bold text-gradient-danger mb-0">₹{{ total_expense }}</h3>
                 </div>
             </div>
         </div>
 
+        <!-- Net Balance Card -->
         <div class="col-md-4">
-            <div class="card border-primary mb-3">
-                <div class="card-body text-primary">
-                    <h5 class="card-title">Balance</h5>
-                    <p class="card-text fs-4">₹{{ balance }}</p>
+            <div class="glass-card highlight-border-primary h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="text-muted-custom fw-semibold text-uppercase tracking-wider">Net Balance</span>
+                        <span class="fs-4">⚖️</span>
+                    </div>
+                    <h3 class="fw-bold text-gradient-primary mb-0">₹{{ balance }}</h3>
                 </div>
             </div>
         </div>
+    </div>
+
+    <!-- Download/Export Section -->
+    <div class="glass-card mb-4">
+        <div class="d-flex align-items-center mb-3">
+            <span class="fs-4 me-2">📥</span>
+            <h5 class="fw-bold mb-0 text-gradient-primary">Export Statement</h5>
+        </div>
+        <p class="text-muted-custom small mb-3">Choose a month to download a clean, structured PDF summary of your records.</p>
+        <form method="get" action="{% url 'download_transactions_pdf' %}">
+            <div class="row g-3 align-items-end">
+                <div class="col-sm-6 col-md-4">
+                    <label for="month" class="form-label text-muted-custom small">Select Month</label>
+                    <input type="month" id="month" name="month" class="form-control" value="{{ current_month }}" required>
+                </div>
+                <div class="col-sm-6 col-md-4">
+                    <button type="submit" class="btn btn-gradient btn-gradient-primary w-100">Download PDF</button>
+                </div>
+            </div>
+        </form>
     </div>
 {% endblock %}

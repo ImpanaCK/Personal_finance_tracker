@@ -1,29 +1,52 @@
 {% extends "base.html" %}
 {% block title %}Your Income{% endblock %}
 {% block content %}
-<h2>Income List</h2>
-{% if incomes %}
-    <table class="table table-striped mt-3">
-        <thead>
-            <tr>
-                <th>Amount</th>
-                <th>source</th>
-                <th>Date</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for income in incomes %}
-                <tr>
-                    <td>₹{{ income.amount }}</td>
-                    <td>{{ income.source }}</td>
-                    <td>{{ income.date }}</td>
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-{% else %}
-    <p>You have no income records yet.</p>
-{% endif %}
-<h5>Total Income Till Now: ₹{{ total_income }}</h5>
+<div class="glass-card mb-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+        <div class="d-flex align-items-center">
+            <span class="fs-3 me-2">📈</span>
+            <h2 class="fw-bold mb-0">Income History</h2>
+        </div>
+        <a href="{% url 'add_income' %}" class="btn btn-gradient btn-gradient-success mt-2 mt-sm-0">➕ Add New Income</a>
+    </div>
 
+    {% if incomes %}
+        <div class="table-responsive-container mb-4">
+            <table class="table custom-table">
+                <thead>
+                    <tr>
+                        <th>Source</th>
+                        <th>Date</th>
+                        <th class="text-end">Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for income in incomes %}
+                        <tr>
+                            <td class="fw-semibold text-dark">{{ income.source }}</td>
+                            <td class="text-muted-custom">{{ income.date|date:"d-m-Y" }}</td>
+                            <td class="text-end fw-bold text-gradient-success">₹{{ income.amount }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="d-flex justify-content-between align-items-center flex-wrap pt-3 border-top border-secondary border-opacity-10">
+            <span class="text-muted-custom">Showing recent monthly records</span>
+            <h4 class="fw-bold mb-0">Total Income: <span class="text-gradient-success">₹{{ total_income }}</span></h4>
+        </div>
+    {% else %}
+        <div class="text-center py-5">
+            <span class="fs-1 d-block mb-3">📭</span>
+            <h5 class="fw-semibold text-muted-custom">No income records found for this month</h5>
+            <p class="text-muted-custom small mb-4">Add transactions to start tracking your earnings.</p>
+            <a href="{% url 'add_income' %}" class="btn btn-gradient btn-gradient-success">Add First Income</a>
+        </div>
+    {% endif %}
+</div>
+
+<div class="mb-4">
+    <a href="{% url 'home' %}" class="btn btn-glass-secondary">🔙 Back to Dashboard</a>
+</div>
 {% endblock %}

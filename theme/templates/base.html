@@ -1,50 +1,41 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Finance Tracker{% endblock %}</title>
 
-    <!-- ✅ Bootstrap 5 CDN -->
+    <!-- Bootstrap 5 CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Optional: Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+    <!-- Custom CSS -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
 
-    <style>
-        body {
-            padding: 2rem;
-            background-color: #f8f9fa;
-        }
-        nav .btn {
-            margin-right: 0.5rem;
-        }
-    </style>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
 </head>
 <body>
-    <div class="container">
+    <div class="container fade-in-up">
         <!-- Navigation/Login Info -->
-        <nav class="d-flex justify-content-between align-items-center mb-4">
-            <div>
+        <nav class="glass-navbar d-flex justify-content-between align-items-center">
+            <a href="{% url 'home' %}" class="text-decoration-none d-flex align-items-center">
+                <span class="fs-4 fw-bold text-gradient-primary">FinanceTracker 💰</span>
+            </a>
+            
+            <div class="d-flex align-items-center">
                 {% if user.is_authenticated %}
-                    <span class="me-2">Hello, {{ user.username }}</span>
+                    <a href="{% url 'home' %}" class="btn btn-glass-secondary btn-sm me-3">Dashboard</a>
+                    <span class="me-3 text-muted-custom d-none d-sm-inline">Hello, <strong class="text-dark">{{ user.username }}</strong></span>
                     <form method="POST" action="{% url 'logout' %}" class="d-inline">
                         {% csrf_token %}
-                        <button type="submit" class="btn btn-outline-danger btn-sm">Logout</button>
+                        <button type="submit" class="btn btn-glass-danger btn-sm">Logout</button>
                     </form>
                 {% else %}
-                    <a href="{% url 'signup' %}" class="btn btn-outline-primary btn-sm me-2">Sign Up</a>
-                    <a href="{% url 'login' %}" class="btn btn-outline-success btn-sm">Login</a>
+                    <a href="{% url 'signup' %}" class="btn btn-glass-secondary btn-sm me-2">Sign Up</a>
+                    <a href="{% url 'login' %}" class="btn btn-gradient btn-gradient-primary btn-sm">Login</a>
                 {% endif %}
             </div>
-
-            <!-- {% if user.is_authenticated %}
-            <div>
-                <a class="btn btn-primary btn-sm" href="{% url 'add-income' %}">Add Income</a>
-                <a class="btn btn-success btn-sm" href="{% url 'add-expense' %}">Add Expense</a>
-                <a class="btn btn-outline-secondary btn-sm" href="{% url 'view-income' %}">View Incomes</a>
-                <a class="btn btn-outline-secondary btn-sm" href="{% url 'view-expense' %}">View Expenses</a>
-            </div>
-            {% endif %} -->
         </nav>
 
         <!-- Page Content -->
