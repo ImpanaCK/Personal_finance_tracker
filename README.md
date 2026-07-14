@@ -20,7 +20,6 @@ A beautiful, light-weight, and secure **Personal Finance Tracker** built with **
 *   **Backend Framework**: Python & [Django 5.x](https://docs.djangoproject.com/en/5.2/)
 *   **Database**: SQLite (Pre-configured for local setup)
 *   **Styling & UI**: Custom CSS (`style.css`) with clean typography, polished input fields, and hover micro-animations.
-*   **PDF Generation**: [ReportLab](https://www.reportlab.com/)
 ---
 
 # Getting Started & Installation
